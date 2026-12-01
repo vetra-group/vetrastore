@@ -22,7 +22,7 @@ const { defaultHoneyGallery } = load('src/lib/product-gallery.ts');
 const product = { image: '/images/eshan-jar-front.webp', card: { en: { imageAlt: 'Front' }, ar: { imageAlt: 'من الأمام' }, th: { imageAlt: 'ด้านหน้า' } } };
 const jarViews = defaultHoneyGallery(product);
 assert.deepEqual(jarViews.map((view) => path.basename(view.src)), [
-  'eshan-jar-side-left.webp', 'eshan-jar-back.webp', 'eshan-jar-front.webp', 'eshan-jar-angle-left.webp', 'eshan-jar-angle.webp',
+  'eshan-jar-front.webp', 'eshan-jar-back.webp', 'eshan-jar-side-left.webp', 'eshan-jar-angle-left.webp', 'eshan-jar-angle.webp',
 ]);
 for (const view of jarViews) {
   assert.ok(fs.existsSync(path.join(root, 'public', view.src)));

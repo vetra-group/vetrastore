@@ -4,14 +4,10 @@ import type { CatalogProduct, ProductGalleryImage } from "./catalog";
 export function defaultHoneyGallery(product: CatalogProduct): ProductGalleryImage[] {
   return [
     {
-      id: "side-left",
-      src: "/images/eshan-jar-side-left.webp",
-      alt: {
-        en: "Dark coffee blossom honey visible through the left side of the gold-lidded ESHAN jar",
-        ar: "عسل أزهار القهوة الداكن ظاهر من الجانب الأيسر لعبوة ESHAN ذات الغطاء الذهبي",
-        th: "น้ำผึ้งดอกกาแฟสีเข้มที่มองเห็นผ่านด้านซ้ายของกระปุกอิซานฝาสีทอง",
-      },
-      caption: { en: "Left side", ar: "الجانب الأيسر", th: "ด้านซ้าย" },
+      id: "product",
+      src: product.image,
+      alt: { en: product.card.en.imageAlt, ar: product.card.ar.imageAlt, th: product.card.th.imageAlt },
+      caption: { en: "Front view", ar: "من الأمام", th: "ด้านหน้า" },
     },
     {
       id: "rear-view",
@@ -24,10 +20,14 @@ export function defaultHoneyGallery(product: CatalogProduct): ProductGalleryImag
       caption: { en: "Back view", ar: "من الخلف", th: "ด้านหลัง" },
     },
     {
-      id: "product",
-      src: product.image,
-      alt: { en: product.card.en.imageAlt, ar: product.card.ar.imageAlt, th: product.card.th.imageAlt },
-      caption: { en: "Front view", ar: "من الأمام", th: "ด้านหน้า" },
+      id: "side-left",
+      src: "/images/eshan-jar-side-left.webp",
+      alt: {
+        en: "Dark coffee blossom honey visible through the left side of the gold-lidded ESHAN jar",
+        ar: "عسل أزهار القهوة الداكن ظاهر من الجانب الأيسر لعبوة ESHAN ذات الغطاء الذهبي",
+        th: "น้ำผึ้งดอกกาแฟสีเข้มที่มองเห็นผ่านด้านซ้ายของกระปุกอิซานฝาสีทอง",
+      },
+      caption: { en: "Left side", ar: "الجانب الأيسر", th: "ด้านซ้าย" },
     },
     {
       id: "angle-left",
