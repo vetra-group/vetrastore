@@ -58,7 +58,7 @@
 
 .navigation {
   display: grid;
-  grid-template-columns: var(--slider-control-size) minmax(0, 1fr) var(--slider-control-size);
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   width: 100%;
   height: 100%;
@@ -145,6 +145,12 @@
   transform: scale(0.94);
 }
 
+.step {
+  width: auto;
+  min-width: var(--slider-control-size);
+  padding-inline: var(--space-1);
+}
+
 .arrow svg {
   width: 1.875rem;
   height: 1.875rem;
@@ -171,12 +177,19 @@
     height: calc(44rem - 35.4167cqw);
   }
   .slide {
-    left: 70%;
+    --focal-point: 70%;
+    left: var(--focal-point);
     right: auto;
     width: auto;
     aspect-ratio: 3 / 1;
-    transform: translateX(-70%);
+    transform: translateX(calc(0% - var(--focal-point)));
   }
+
+  .slide[data-image="/images/eshan-slide-blossoms.webp"] { --focal-point: 55%; }
+  .slide[data-image="/images/eshan-slide-coffee.webp"] { --focal-point: 45%; }
+  .slide[data-image="/images/eshan-slide-dipper.webp"],
+  .slide[data-image="/images/eshan-slide-pairings.webp"] { --focal-point: 35%; }
+  .slide[data-image="/images/eshan-slide-landscape.webp"] { --focal-point: 40%; }
 }
 
 @container (max-width: 48rem) {

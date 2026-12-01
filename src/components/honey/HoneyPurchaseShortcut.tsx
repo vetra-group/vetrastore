@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ChevronRight } from "lucide-react";
+import { ShoppingBag } from "lucide-react";
 import { commerce } from "@/content/commerce";
 import { publicPricingCopy } from "@/content/public-pricing";
 import { HONEY_ID } from "@/lib/catalog";
@@ -85,8 +85,8 @@ export default function HoneyPurchaseShortcut({ locale, label }: HoneyPurchaseSh
         <span>{honey.weight} {t.gram}</span>
       </p>
       <a className={styles.choose} href="#honey-purchase">
+        <ShoppingBag aria-hidden="true" strokeWidth={1.5} />
         {label}
-        <ChevronRight aria-hidden="true" strokeWidth={1.5} />
       </a>
     </aside>
   );

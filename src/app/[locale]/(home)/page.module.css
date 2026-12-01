@@ -241,8 +241,8 @@
   object-fit: cover;
 }
 .honeyCollection .collectionPicture {
-  width: min(76%, 23rem);
-  aspect-ratio: 0.95;
+  width: min(72%, 22rem);
+  aspect-ratio: 1600 / 1762;
   overflow: visible;
   border: 0;
   box-shadow: none;
@@ -356,7 +356,64 @@
   height: var(--icon-size);
   flex: none;
 }
+.honeyFeature {
+  container-type: inline-size;
+  border-block-start: 1px solid var(--line);
+  background: var(--surface);
+}
+.honeyFeatureGrid {
+  display: grid;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+}
+.honeyFeaturePhoto {
+  position: relative;
+  width: 100%;
+  max-width: 1567px;
+  aspect-ratio: 3 / 2;
+  background: var(--media-surface);
+}
+.honeyFeaturePhoto img {
+  object-fit: cover;
+}
+.honeyFeatureCopy {
+  max-width: var(--reading-measure);
+}
+.honeyFeatureCopy h2 {
+  margin: 0 0 var(--space-3);
+  color: var(--ink-strong);
+  font-size: var(--type-section-title);
+  text-wrap: balance;
+}
+:global(html[lang="th"]) .honeyFeatureCopy h2 {
+  line-height: var(--line-height-heading-th);
+  letter-spacing: 0;
+}
+.honeyFeatureCopy p {
+  margin: 0;
+  color: var(--text);
+}
+.honeyFeatureLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-size);
+  margin-block-start: var(--space-2);
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
 @container (min-width: 45rem) {
+  .honeyFeatureGrid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: var(--section-space);
+    padding-block: var(--section-space);
+  }
+  .honeyFeaturePhoto {
+    justify-self: end;
+    aspect-ratio: 16 / 9;
+  }
   .collectionCard {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }

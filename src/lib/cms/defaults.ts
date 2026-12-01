@@ -32,6 +32,7 @@ export const editableCopy = Object.fromEntries(Object.entries(defaultCopy).filte
   const [source, group, field, detail] = path.split(".");
   if (source === "site") return !["naturalCollection", "shop", "heroSlideAlts", "heroSlideLinks"].includes(field) && !(field === "links" && detail === "coffeeBlossomHoney");
   if (source === "commerce") return !retiredCommerceFields.has(field);
+  if (source === "honey") return !["pure", "landscapeAlt", "landscapeCaption", "originNote", "faqEyebrow"].includes(field);
   if (source === "store") return detail === "description";
   if (source === "pages" && group === "story") return !["body2", "quote", "quoteSub"].includes(detail);
   return true;

@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Expand, LoaderCircle, X, ZoomIn, ZoomOut } from "lucide-react";
+import { Expand, LoaderCircle, X, ZoomIn, ZoomOut } from "lucide-react";
 import { useEffect, useMemo, useReducer, useRef, useState, type KeyboardEvent } from "react";
 import { initialState, nextAvailable, sliderReducer } from "@/lib/gallery-state";
 import { decodeGalleryImage } from "@/lib/gallery-swipe";
+import { honeyGalleryPhotos } from "@/lib/product-gallery";
+import type { Locale } from "@/lib/i18n";
 import { Modal } from "@/components/ui/Modal";
 import { useGallerySwipe } from "@/components/useGallerySwipe";
 import styles from "./HoneyGallery.module.css";
@@ -29,6 +31,7 @@ export interface HoneyGalleryLabels {
 type GallerySlide = { key: string; src: string; label: string; alt: string; kind: string };
 interface HoneyGalleryProps {
   labels: HoneyGalleryLabels;
+  locale?: Locale;
   productSrc: string;
   productAlt: string;
   lifestyleAlt: string;
@@ -37,17 +40,19 @@ interface HoneyGalleryProps {
 
 const imageSizes = "(max-width: 60rem) 90vw, (max-width: 120rem) 45vw, 56rem";
 
-export default function HoneyGallery({ labels, productSrc, productAlt, lifestyleAlt, images }: HoneyGalleryProps) {
-  const fallback = [
-    { key: "product", src: productSrc, label: labels.product, alt: productAlt, kind: "product" },
-    { key: "front", src: "/images/honey-front.jpg", label: labels.front, alt: labels.front, kind: "label" },
-    { key: "back", src: "/images/honey-back.jpg", label: labels.back, alt: labels.back, kind: "label" },
-    { key: "lifestyle", src: "/images/hero-eshan-4.webp", label: labels.lifestyle, alt: lifestyleAlt, kind: "lifestyle" },
-  ];
-  const slides = images === undefined ? fallback : images.length ? images : [fallback[0]];
+export default function HoneyGallery({ labels, locale = "en", productSrc, productAlt, lifestyleAlt, images }: HoneyGalleryProps) {
+  const main = { key: "product", src: productSrc, label: labels.product, alt: productAlt, kind: "product" };
+  const slides = images ?? [main, ...honeyGalleryPhotos.map((photo) => ({
+    key: photo.id,
+    src: photo.src,
+    label: photo.id === "rear-view" ? photo.caption[locale] : labels[photo.id],
+    alt: photo.id === "lifestyle" ? lifestyleAlt : photo.alt[locale],
+    kind: photo.id === "lifestyle" ? "lifestyle" : "label",
+  }))];
+  const visibleSlides = slides.length ? slides : [main];
   // A changed published gallery gets fresh load state; old indexes cannot refer
   // to different assets after a preview or language/content refresh.
-  return <Gallery key={JSON.stringify(slides.map(({ key, src }) => [key, src]))} labels={labels} slides={slides} />;
+  return <Gallery key={JSON.stringify(visibleSlides.map(({ key, src }) => [key, src]))} labels={labels} slides={visibleSlides} />;
 }
 
 function Gallery({ labels, slides }: { labels: HoneyGalleryLabels; slides: readonly GallerySlide[] }) {
@@ -153,6 +158,12 @@ function Gallery({ labels, slides }: { labels: HoneyGalleryLabels; slides: reado
   const swipe = useGallerySwipe(move, total > 1);
   const dialogSwipe = useGallerySwipe(move, total > 1 && !zoomed);
   const busy = state.pending !== null;
+  const stepControls = total > 1 && (
+    <div className={styles.stepControls}>
+      <button type="button" className={styles.stepButton} aria-label={labels.previous} disabled={previous === state.active} onClick={() => move(-1)}>{labels.previous}</button>
+      <button type="button" className={styles.stepButton} aria-label={labels.next} disabled={next === state.active} onClick={() => move(1)}>{labels.next}</button>
+    </div>
+  );
 
   function imageLayer(index: number, modal = false) {
     const slide = slides[index];
@@ -185,14 +196,13 @@ function Gallery({ labels, slides }: { labels: HoneyGalleryLabels; slides: reado
       </button>
 
       {total > 1 && <div className={styles.galleryNavigation}>
-        <button className={styles.iconButton} type="button" aria-label={labels.previous} disabled={next === state.active} onClick={() => move(-1)}><ChevronLeft aria-hidden="true" /></button>
         <div ref={thumbnailRail} className={styles.thumbnails} role="group" aria-label={labels.gallery}>
           {slides.map((slide, index) => <button ref={(element) => { thumbnails.current[index] = element; }} type="button" key={slide.key} className={styles.thumbnail} aria-label={slide.label} aria-pressed={state.active === index} aria-busy={state.pending === index} tabIndex={state.active === index ? 0 : -1} onClick={() => select(index)} onKeyDown={(event) => handleKeys(event, true)}>
             <span className={styles.thumbnailImage} data-kind={slide.kind}><Image src={slide.src} alt="" fill sizes="7rem" className={styles.photo} draggable={false} /></span>
             <span className="srOnly">{slide.label}</span>
           </button>)}
         </div>
-        <button className={styles.iconButton} type="button" aria-label={labels.next} disabled={next === state.active} onClick={() => move(1)}><ChevronRight aria-hidden="true" /></button>
+        {stepControls}
       </div>}
       <div className={styles.feedback} aria-live="polite" aria-atomic="true">
         {errorIndex !== null ? <p>{labels.unavailable} <button type="button" onClick={() => select(errorIndex)}>{labels.retry}</button></p> : <span className="srOnly">{busy ? labels.loading : state.announcement}</span>}
@@ -216,9 +226,8 @@ function Gallery({ labels, slides }: { labels: HoneyGalleryLabels; slides: reado
             </div>
           </div>
           <div className={styles.dialogFooter}>
-            <button type="button" className={styles.iconButton} disabled={next === state.active} aria-label={labels.previous} onClick={() => move(-1)}><ChevronLeft aria-hidden="true" /></button>
             <p aria-live="polite" aria-atomic="true">{busy ? <><LoaderCircle className={styles.spinner} aria-hidden="true" /><span className="srOnly">{labels.loading}</span></> : null}{current.label}</p>
-            <button type="button" className={styles.iconButton} disabled={next === state.active} aria-label={labels.next} onClick={() => move(1)}><ChevronRight aria-hidden="true" /></button>
+            {stepControls}
           </div>
           {errorIndex !== null && <div className={styles.dialogError} role="status">{labels.unavailable} <button type="button" onClick={() => select(errorIndex)}>{labels.retry}</button></div>}
         </div>

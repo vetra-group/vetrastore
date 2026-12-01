@@ -34,14 +34,14 @@ export const publicPricingCopy: Localized<{
     jars: (quantity) => quantity === 1 ? "عبوة واحدة" : quantity === 2 ? "عبوتان" : `${new Intl.NumberFormat("ar").format(quantity)} ${quantity >= 3 && quantity <= 10 ? "عبوات" : "عبوة"}`,
   },
   th: {
-    select: "เลือกจำนวนขวด",
+    select: "เลือกจำนวนกระปุก",
     selectedTotal: "ราคารวมที่เลือก",
     unavailable: "สอบถามราคา",
-    perJar: "ต่อขวด",
+    perJar: "ต่อกระปุก",
     approximately: "ประมาณ",
     usdChargeNote: "ราคาแสดงเป็นเงินบาท",
     freeShippingThailand: "จัดส่งฟรีในประเทศไทย",
     freeShippingWorldwide: "รวมค่าจัดส่งทั่วโลก · ชำระเป็นเงินบาท",
-    jars: (quantity) => `${new Intl.NumberFormat("th").format(quantity)} ขวด`,
+    jars: (quantity) => `${new Intl.NumberFormat("th").format(quantity)} กระปุก`,
   },
 };

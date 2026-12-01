@@ -43,6 +43,7 @@ type SiteCopy = {
   heroBody: string;
   shopNow: string;
   heroSecondary: string;
+  honeyFeature: { title: string; body: string; photoAlt: string; linkLabel: string };
   trust: Record<TrustItemKey, { title: string; body: string }>;
   collectionEyebrow: string;
   collectionTitle: string;
@@ -55,12 +56,12 @@ export const siteCopy: Localized<SiteCopy> = {
     mainNav: "التنقل الرئيسي",
     mobileNav: "قائمة التنقل على الهاتف",
     heroSlideAlts: {
-      blossoms: "عبوة عسل أزهار القهوة من ESHAN بين أزهار القهوة البيضاء وتلال يلفها الضباب",
-      coffeeCup: "عبوة عسل أزهار القهوة من ESHAN بجوار فنجان قهوة كحلي",
-      ceramicBowl: "عبوة عسل أزهار القهوة من ESHAN مع وعاء خزفي وأزهار القهوة",
-      honeyDipper: "عبوة عسل أزهار القهوة من ESHAN بجوار ملعقة عسل على مائدة الإفطار",
-      coffeeLandscape: "أزهار قهوة بيضاء وثمار قهوة حمراء أمام تلال يلفها الضباب",
-      morningRitual: "عسل ينساب من ملعقة خشبية إلى فنجان قهوة",
+      blossoms: "عبوة عسل ESHAN على حجر داكن بين أزهار البنّ البيضاء وأوراقه الخضراء",
+      coffeeCup: "عبوة عسل ESHAN بجوار فنجان إسبرسو خزفي على سطح تضيئه الشمس",
+      ceramicBowl: "عبوة عسل ESHAN ووعاء صغير من العسل الداكن على حجر فاتح أمام جدار نيلي",
+      honeyDipper: "عسل داكن ينساب من ملعقة خشبية إلى طبق خزفي بجانب عبوة ESHAN",
+      coffeeLandscape: "عبوة عسل ESHAN على لوح خشبي أمام أزهار البنّ وتلال يغطيها الضباب",
+      morningRitual: "عبوة عسل ESHAN مع خبز محمّص بالتين والريكوتا على مائدة مغطّاة بالكتان",
     },
     heroSlideLinks: {
       blossoms: "اكتشف عسل أزهار القهوة من ESHAN، 380 غرامًا",
@@ -104,9 +105,15 @@ export const siteCopy: Localized<SiteCopy> = {
     bottom: "منتجات عالية الجودة. قيمة تستحقها.",
     heroEyebrow: "من اختيار VETRA",
     heroTitle: ["منتجات عالية الجودة", "وقيمة استثنائية."],
-    heroBody: "تختار VETRA STORE المنتجات والعلامات التجارية مع الاهتمام بالجودة والقيمة.",
+    heroBody: "تعرّف على أحدث مختارات VETRA STORE من المنتجات والعلامات التجارية، واختر الكمية المناسبة لمنزلك أو لنشاطك التجاري.",
     shopNow: "منتجاتنا",
     heroSecondary: "من نحن",
+    honeyFeature: {
+      title: "كيف يُجنى عسل أزهار القهوة من إيشان؟",
+      body: "يختار النحّالون الأقراص التي نضج فيها العسل ويزيلون الأغطية الشمعية عن عيونها. ثم توضع الإطارات في فرّاز يستخرج العسل بالطرد المركزي، ويُصفّى العسل قبل تعبئته في المرطبانات.",
+      photoAlt: "نحّالان يتفحّصان خلية مفتوحة بين صفوف من صناديق النحل البيضاء تحت الأشجار.",
+      linkLabel: "شاهد مراحل جني العسل",
+    },
     trust: {
       productKnowledge: { title: "نعرف منتجاتنا جيدًا", body: "ندرس تفاصيل كل منتج بعناية." },
       wholesaleRetail: { title: "للجملة والتجزئة", body: "استفسر عن الكميات المناسبة لك أو لنشاطك التجاري." },
@@ -117,10 +124,10 @@ export const siteCopy: Localized<SiteCopy> = {
     categories: {
       honey: {
         title: "عسل أزهار القهوة من ESHAN",
-        sub: "عسل من أزهار القهوة في شمال تايلاند.",
-        description: "عسل أزهار القهوة بلونه الكهرماني وحلاوته اللطيفة ونكهته المميزة. استمتع به بمفرده، أو أضف لمسته العطرية إلى أطعمتك ومشروباتك.",
-        details: ["عسل أزهار القهوة 100%", "من شمال تايلاند", "علامة حلال على ملصق العيّنة؛ تحقّق من الشهادة الحالية"],
-        tag: "عرض التفاصيل",
+        sub: "من أزهار البنّ في شمال تايلاند",
+        description: "عسل داكن بحلاوة لطيفة ورائحة زهرية. يُستخلص من الأقراص بالطرد المركزي ويُصفّى قبل التعبئة.",
+        details: ["عسل أزهار القهوة 100%", "مرطبان زجاجي بوزن صافٍ قدره 380 غرامًا", "يُحفظ في درجة حرارة الغرفة"],
+        tag: "اكتشف العسل والباقات",
       },
       coffee: {
         title: "حبوب قهوة عالية الجودة",
@@ -146,12 +153,12 @@ export const siteCopy: Localized<SiteCopy> = {
     mainNav: "Main navigation",
     mobileNav: "Mobile navigation",
     heroSlideAlts: {
-      blossoms: "ESHAN Coffee Blossom Honey jar among white coffee blossoms and misty hills",
-      coffeeCup: "ESHAN Coffee Blossom Honey jar beside a navy coffee cup",
-      ceramicBowl: "ESHAN Coffee Blossom Honey jar with a ceramic bowl and coffee blossoms",
-      honeyDipper: "ESHAN Coffee Blossom Honey jar beside a honey dipper on a breakfast table",
-      coffeeLandscape: "White coffee blossoms and red coffee cherries overlooking misty hills",
-      morningRitual: "Honey flowing from a wooden dipper into a cup of coffee",
+      blossoms: "An ESHAN honey jar on dark stone among white coffee blossoms and green leaves",
+      coffeeCup: "An ESHAN honey jar beside a ceramic espresso cup on a sunlit counter",
+      ceramicBowl: "An ESHAN honey jar and a small bowl of dark honey on pale limestone against an indigo wall",
+      honeyDipper: "Dark honey dripping from a wooden dipper into a ceramic dish beside an ESHAN jar",
+      coffeeLandscape: "An ESHAN honey jar on a wooden ledge with coffee blossoms and misty hills beyond",
+      morningRitual: "An ESHAN honey jar with fig and ricotta toast on a sunlit linen table",
     },
     heroSlideLinks: {
       blossoms: "View ESHAN Coffee Blossom Honey, 380 g",
@@ -196,9 +203,15 @@ export const siteCopy: Localized<SiteCopy> = {
     heroEyebrow: "SELECTED BY VETRA",
     heroTitle: ["Quality Products", "Outstanding Value."],
     heroBody:
-      "VETRA STORE selects products and brands with a focus on quality and value.",
+      "Explore the products and brands selected by VETRA STORE, with quantities for your home or business.",
     shopNow: "Our Products",
     heroSecondary: "About Us",
+    honeyFeature: {
+      title: "How ESHAN harvests coffee blossom honey",
+      body: "Beekeepers select mature comb and remove the wax caps from its cells. They spin the frames in a centrifugal extractor to release the honey, then filter it before filling the jars.",
+      photoAlt: "Two beekeepers inspect an open hive among white hive boxes under the trees.",
+      linkLabel: "See the harvest in photographs",
+    },
     trust: {
       productKnowledge: {
         title: "Know Every Product",
@@ -218,11 +231,11 @@ export const siteCopy: Localized<SiteCopy> = {
     categories: {
       honey: {
         title: "ESHAN Coffee Blossom Honey",
-        sub: "Honey from coffee blossoms in northern Thailand.",
+        sub: "From the coffee blossoms of northern Thailand",
         description:
-          "Amber-coloured coffee blossom honey with a gentle sweetness and distinctive flavour. Enjoy it on its own, or add a fragrant touch to food and drinks.",
-        details: ["100% coffee blossom honey", "From northern Thailand", "Sample label: halal mark; verify current certification"],
-        tag: "View details",
+          "Dark honey with a gentle sweetness and floral aroma. The honey is spun from the comb and filtered before packing.",
+        details: ["100% coffee blossom honey", "380 g net weight per glass jar", "Store at room temperature"],
+        tag: "Explore the honey & bundles",
       },
       coffee: {
         title: "Quality Coffee Beans",
@@ -250,12 +263,12 @@ export const siteCopy: Localized<SiteCopy> = {
     mainNav: "เมนูหลัก",
     mobileNav: "เมนูมือถือ",
     heroSlideAlts: {
-      blossoms: "น้ำผึ้งดอกกาแฟ ESHAN ท่ามกลางดอกกาแฟสีขาวและภูเขาในสายหมอก",
-      coffeeCup: "น้ำผึ้งดอกกาแฟ ESHAN ข้างถ้วยกาแฟเซรามิกสีน้ำเงิน",
-      ceramicBowl: "น้ำผึ้งดอกกาแฟ ESHAN กับชามเซรามิกและดอกกาแฟ",
-      honeyDipper: "น้ำผึ้งดอกกาแฟ ESHAN ข้างไม้ตักน้ำผึ้งบนโต๊ะอาหารเช้า",
-      coffeeLandscape: "ดอกกาแฟสีขาวและผลกาแฟสีแดงหน้าภูเขาในสายหมอก",
-      morningRitual: "น้ำผึ้งไหลจากไม้ตักลงในถ้วยกาแฟ",
+      blossoms: "กระปุกน้ำผึ้งอิซานบนหินสีเข้ม ท่ามกลางดอกกาแฟสีขาวและใบกาแฟสีเขียว",
+      coffeeCup: "กระปุกน้ำผึ้งอิซานข้างถ้วยเอสเปรสโซเซรามิกบนเคาน์เตอร์ที่มีแสงแดดส่อง",
+      ceramicBowl: "กระปุกน้ำผึ้งอิซานกับถ้วยน้ำผึ้งสีเข้มบนแท่นหินปูนสีอ่อน ฉากหลังเป็นผนังสีคราม",
+      honeyDipper: "น้ำผึ้งสีน้ำตาลเข้มหยดจากไม้ตักลงในจานเซรามิกข้างกระปุกน้ำผึ้งอิซาน",
+      coffeeLandscape: "กระปุกน้ำผึ้งอิซานบนแผ่นไม้ มีดอกกาแฟและแนวเขาในสายหมอกอยู่เบื้องหลัง",
+      morningRitual: "กระปุกน้ำผึ้งอิซานคู่กับขนมปังปิ้งหน้ารีคอตตาชีสและมะเดื่อบนโต๊ะปูผ้าลินิน",
     },
     heroSlideLinks: {
       blossoms: "รู้จักน้ำผึ้งดอกกาแฟ ESHAN 380 กรัม",
@@ -305,9 +318,15 @@ export const siteCopy: Localized<SiteCopy> = {
     heroEyebrow: "VETRA คัดเลือก",
     heroTitle: ["สินค้าคุณภาพดี", "คุ้มค่ามากที่สุด"],
     heroBody:
-      "VETRA STORE คัดเลือกสินค้าและแบรนด์ โดยให้ความสำคัญกับคุณภาพและความคุ้มค่า",
+      "เลือกชมสินค้าและแบรนด์ที่ VETRA STORE คัดสรร พร้อมเลือกจำนวนที่เหมาะสำหรับใช้ที่บ้านหรือซื้อเข้าร้าน",
     shopNow: "สินค้าของเรา",
     heroSecondary: "เกี่ยวกับเรา",
+    honeyFeature: {
+      title: "จากรวงผึ้งสู่น้ำผึ้งดอกกาแฟอิซาน",
+      body: "คนเลี้ยงผึ้งคัดเลือกรวงที่น้ำผึ้งสุกได้ที่ แล้วเปิดฝาไขผึ้งที่ปิดหลอดรวง นำคอนผึ้งเข้าเครื่องปั่นเหวี่ยงเพื่อแยกน้ำผึ้งออกจากรวง จากนั้นจึงกรองน้ำผึ้งก่อนบรรจุกระปุก",
+      photoAlt: "คนเลี้ยงผึ้งสองคนกำลังตรวจรังที่เปิดอยู่ ท่ามกลางกล่องรังผึ้งสีขาวใต้ร่มไม้",
+      linkLabel: "ดูภาพขั้นตอนเก็บน้ำผึ้ง",
+    },
     trust: {
       productKnowledge: {
         title: "รู้จักสินค้าจริง",
@@ -326,12 +345,12 @@ export const siteCopy: Localized<SiteCopy> = {
     collectionTitle: "รายการสินค้า",
     categories: {
       honey: {
-        title: "ESHAN น้ำผึ้งดอกกาแฟ",
-        sub: "น้ำผึ้งจากดอกกาแฟทางภาคเหนือของไทย",
+        title: "น้ำผึ้งดอกกาแฟอิซาน (ESHAN)",
+        sub: "จากดอกกาแฟในภาคเหนือของไทย",
         description:
-          "น้ำผึ้งดอกกาแฟ สีอำพัน รสหวานนุ่ม พร้อมกลิ่นรสเฉพาะตัว รับประทานโดยตรง หรือเติมความหอมหวานให้อาหารและเครื่องดื่ม",
-        details: ["น้ำผึ้งดอกกาแฟ 100%", "จากภาคเหนือของไทย", "ฉลากตัวอย่างมีเครื่องหมายฮาลาล โปรดยืนยันใบรับรองปัจจุบัน"],
-        tag: "ดูเพิ่มเติม",
+          "น้ำผึ้งสีน้ำตาลเข้ม รสหวานนุ่ม หอมกลิ่นดอกไม้อ่อน ๆ ผ่านการสลัดน้ำผึ้งออกจากรวงและกรองก่อนบรรจุ",
+        details: ["น้ำผึ้งดอกกาแฟ 100%", "กระปุกแก้ว น้ำหนักสุทธิ 380 กรัม", "เก็บที่อุณหภูมิห้อง"],
+        tag: "รู้จักน้ำผึ้งและเลือกชุดสินค้า",
       },
       coffee: {
         title: "เมล็ดกาแฟคุณภาพดี",

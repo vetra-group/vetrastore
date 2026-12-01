@@ -1,6 +1,7 @@
 import type { Locale, Localized } from "./i18n";
 
 export const HONEY_ID = "coffee-blossom-honey";
+export const honeyFoodSerialNumber = "50-1-02237-6-0095";
 export const MAX_QUANTITY = 192;
 export type Market = "TH" | "INTL";
 export const displayCurrencies = ["AED", "SAR", "KWD", "QAR", "MYR", "BND", "SGD", "CAD", "AUD", "GBP", "EUR", "USD", "THB"] as const;
@@ -57,17 +58,17 @@ export const honey = {
     ],
   },
   weight: 380,
-  image: "/images/honey-product.png",
-  searchTerms: ["ESHAN", "อิชาน", "إيشان", "عسل", "أزهار القهوة"],
+  image: "/images/eshan-jar-front.webp",
+  searchTerms: ["ESHAN", "อิซาน", "อิชาน", "إيشان", "عسل", "أزهار القهوة"],
   name: {
     ar: "عسل أزهار القهوة",
     th: "น้ำผึ้งดอกกาแฟ",
     en: "Coffee Blossom Honey",
   } satisfies Localized<string>,
   description: {
-    ar: "عسل أزهار القهوة 100% من ESHAN، من شمال تايلاند. عبوة بوزن 380 غرامًا للأطعمة والمشروبات.",
-    th: "น้ำผึ้งดอกกาแฟ 100% ตรา ESHAN จากภาคเหนือของไทย ขนาด 380 กรัม สำหรับอาหารและเครื่องดื่ม",
-    en: "100% coffee blossom honey by ESHAN from northern Thailand. A 380 g jar for food and drinks.",
+    ar: "عسل أزهار القهوة من ESHAN مصدره شمال تايلاند. عسل نقي 100% بحلاوة خفيفة ورائحة زهرية، في مرطبان زجاجي بوزن صافٍ قدره 380 غرامًا.",
+    th: "น้ำผึ้งดอกกาแฟ 100% ตราอิซาน (ESHAN) จากภาคเหนือของไทย รสหวานละมุน มีกลิ่นหอมของดอกไม้ บรรจุในกระปุกแก้วขนาด 380 กรัม",
+    en: "ESHAN’s 100% coffee blossom honey from northern Thailand has a gentle sweetness and floral aroma. Each glass jar holds 380 g.",
   } satisfies Localized<string>,
   card: {
     ar: {
@@ -77,7 +78,7 @@ export const honey = {
     },
     th: {
       captionPrefix: "น้ำผึ้งดอกกาแฟ 100%",
-      imageAlt: "น้ำผึ้งดอกกาแฟอิชาน ขนาด 380 กรัม",
+      imageAlt: "กระปุกน้ำผึ้งดอกกาแฟตราอิซาน ขนาด 380 กรัม",
       cta: "รู้จักน้ำผึ้งของเรา",
     },
     en: {

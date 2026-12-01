@@ -20,7 +20,40 @@ Generated imagery is a visual treatment, not evidence for product composition, o
 
 The actual supplied packaging is ESHAN Coffee Blossom Honey with a yellow label, gold cap, and rounded squat jar. VETRA STORE is the storefront name; it is not substituted onto the product packaging.
 
-## Encoding and checks
+## ESHAN product page photography
+
+The December 2026 product page update uses source files from `C:\VETRA\VETRA STORE\ESHAN น้ำผึ้งดอกกาแฟ Coffee Blossom Honey`. Output files are in `public/images/`.
+
+| Output | Source within the ESHAN folder | Preparation |
+| --- | --- | --- |
+| `eshan-jar-angle.webp` | `Images/Model/No BG/03-three-quarter-right-3200x4000-transparent.png` | Three-quarter hero view, 1144 × 1260. |
+| `eshan-jar-front.webp` | `Images/Model/No BG/01-front-3200x4000-transparent.png` | Front-facing product view, 1600 × 1762. |
+| `eshan-jar-back.webp` | `Images/Model/No BG/06-back-3200x4000-transparent.png` | Rear view with the bilingual label, 1600 × 1762. |
+| `eshan-apiary.webp` | `Images/Production/327986_0.jpg` | Original photograph of beekeepers at the hives. Full frame, 1567 × 1045. |
+| `eshan-honeycomb.webp` | `Images/Production/327987_0.jpg` | Original photograph of a beekeeper inspecting a frame. Full frame, 1045 × 1567. |
+| `eshan-extractor.webp` | `Images/Production/327985_0.jpg` | Original photograph of honeycomb frames in the extractor. Full frame, 1043 × 1570. |
+| `eshan-fig-toast.webp` | `Poster/3/01-fig-toast-dark-honey-no-text.png` | Serving illustration of fig and ricotta toast with dark honey, 1092 × 1440. |
+
+All three jar exports use the supplied 3200 × 4000 transparent packaging models. Each export retains the full silhouette and original orientation, scales proportionally and centers the jar with transparent margins. WebP encoding uses quality 90 and lossless alpha. The original front and back sample photographs listed above remain the references for the physical label and its dated markings.
+
+The jar label in `Doc/325986_0.jpg` gives the 100% coffee blossom honey ingredient, northern Thai origin, 380 g net weight and room-temperature storage. The Thai food registration in `Doc/อย. 50-1-02237-6-0095 สบ.7 น้ำผึ้งดอกกาแฟ (ตรา อิซาน)_page-0001.jpg`, issued 17 June 2024, confirms the printed food serial number and identifies the production facility in Saraphi, Chiang Mai. Current Halal certification and current stock dates require separate confirmation.
+
+`Articles/Production 2.txt` describes selecting and uncapping mature comb, centrifugal extraction and filtering. `Articles/Production.txt` describes moisture control. `Articles/20261017.txt` identifies the glass packaging. The five graphics in `Price/` agree on the listed domestic bundles from 1 to 96 jars and nationwide shipping. Additional tiers appear in `Price/TH.txt`. The existing storefront bundle prices continue to apply.
+
+## December 2026 homepage slider
+
+All six scenes were created with built-in ImageGen using the supplied transparent jar models in `Images/Model/No BG/`. The shared brief called for a 3:1 photographic composition with dark brown honey, the gold cap, the existing ESHAN label, and the complete jar framed for a phone crop. The images contain no added headline or promotional badge. Each final WebP is 2160 × 720.
+
+| Slider file in `public/images/` | Jar reference | Scene brief |
+| --- | --- | --- |
+| `eshan-slide-blossoms.webp` | 01 front | Frame the jar on dark stone with coffee foliage and white blossoms in early sunlight. |
+| `eshan-slide-coffee.webp` | 03 three-quarter right | Pair the jar with a ceramic espresso cup on a warm café counter in window light. |
+| `eshan-slide-studio.webp` | 01 front | Light pale limestone and a small ivory bowl of dark honey against indigo plaster from the upper left. |
+| `eshan-slide-dipper.webp` | 03 three-quarter right | Show a backlit ribbon of dark honey falling from a wooden dipper beside the jar on walnut, with a terracotta backdrop. |
+| `eshan-slide-landscape.webp` | 01 front | Set the jar on a weathered wooden ledge with coffee blossoms and pale, misty layers of hills. The location is illustrative. |
+| `eshan-slide-pairings.webp` | 01 front | Pair the jar with fig and ricotta toast and dark honey on ivory linen in window light. |
+
+## Encoding and checks for the original storefront assets
 
 - All generated outputs were visually inspected before inclusion.
 - The three panoramic slides were encoded to WebP at quality 88 using Sharp, preserving their generated dimensions. Earlier landscape assets were encoded at quality 86 and preserve their 1536 × 1024 dimensions.

@@ -1,4 +1,5 @@
 import { HONEY_ID, MAX_QUANTITY, honey } from "@/lib/catalog";
+import { locales } from "@/lib/i18n";
 import { defaultCopy, defaultContent } from "./defaults";
 import { upgradeLocalized } from "./localization";
 import type { CmsArticle, CmsBusinessKey, CmsContent, CmsMedia, CmsProduct, CmsSettings, CmsSlide, CmsState, CmsStatus, CmsTrashEntry } from "./types";
@@ -113,8 +114,37 @@ export function validLink(value: unknown): string {
   } catch { /* Invalid URL is reported below. */ }
   throw new CmsError("Use a site path or an http/https link.");
 }
+const previousHoneyDescription = {
+  ar: "عسل أزهار القهوة 100% من ESHAN، من شمال تايلاند. عبوة بوزن 380 غرامًا للأطعمة والمشروبات.",
+  th: "น้ำผึ้งดอกกาแฟ 100% ตรา ESHAN จากภาคเหนือของไทย ขนาด 380 กรัม สำหรับอาหารและเครื่องดื่ม",
+  en: "100% coffee blossom honey by ESHAN from northern Thailand. A 380 g jar for food and drinks.",
+};
+const previousHoneySearchTerms = [
+  ["ESHAN", "อิชาน"],
+  ["ESHAN", "อิชาน", "إيشان", "عسل", "أزهار القهوة"],
+];
+
+function refreshHoneyDefaults(saved: CmsProduct) {
+  const updated = { ...saved };
+  if (saved.image === "/images/honey-product.png") updated.image = honey.image;
+  for (const locale of locales) {
+    if (saved.description?.[locale] === previousHoneyDescription[locale]) {
+      updated.description = { ...updated.description, [locale]: honey.description[locale] };
+    }
+  }
+  if (saved.card?.th?.imageAlt === "น้ำผึ้งดอกกาแฟอิชาน ขนาด 380 กรัม") {
+    updated.card = { ...saved.card, th: { ...saved.card.th, imageAlt: honey.card.th.imageAlt } };
+  }
+  if (previousHoneySearchTerms.some((terms) =>
+    terms.length === saved.searchTerms?.length && terms.every((term, index) => term === saved.searchTerms[index])
+  )) updated.searchTerms = [...honey.searchTerms];
+  return updated;
+}
+
 function product(value: unknown): CmsProduct {
   const seed = seedContent().products.find((entry) => entry.id === (value as CmsProduct)?.id);
+  // Refresh exact old seed values before matching bilingual records to their Arabic translation.
+  if (seed?.id === HONEY_ID) value = refreshHoneyDefaults(value as CmsProduct);
   value = upgradeLocalized(value, seed);
   // The saved honey seed was THB 480 before quantity pricing was introduced.
   // Upgrade only that exact legacy price in memory; the original snapshot and
@@ -151,8 +181,74 @@ function product(value: unknown): CmsProduct {
   if (gallery) unique(gallery.map((item) => item.id), "Gallery image IDs");
   return { id, slug, brand: text(item.brand, "brand", 100), category: item.category as CmsProduct["category"], price: basePrice, ...(pricing ? { pricing } : {}), weight: integer(item.weight, "weight", 1, 1_000_000), image: validImageSource(item.image), searchTerms: list(item.searchTerms, "search terms", 30).map((entry) => text(entry, "search term", 100)), name: localized(item.name, "product name", 200), description: localized(item.description, "product description", 6000), card: { en: card(cards.en, "English"), ar: card(cards.ar, "Arabic"), th: card(cards.th, "Thai") }, status: status(item.status), stock: item.stock === null ? null : integer(item.stock, "stock", 0, 1_000_000), featured: boolean(item.featured, "featured product"), ...previousSlugs(item.previousSlugs), ...(gallery ? { gallery } : {}) };
 }
+// Exact media and descriptions shipped before the ESHAN model photography.
+const previousHeroSlides = [
+  {
+    key: "blossoms", src: "/images/hero-eshan-1.webp",
+    alt: {
+      ar: "عبوة عسل أزهار القهوة من ESHAN بين أزهار القهوة البيضاء وتلال يلفها الضباب",
+      en: "ESHAN Coffee Blossom Honey jar among white coffee blossoms and misty hills",
+      th: "น้ำผึ้งดอกกาแฟ ESHAN ท่ามกลางดอกกาแฟสีขาวและภูเขาในสายหมอก",
+    },
+  },
+  {
+    key: "coffeeCup", src: "/images/hero-eshan-2.webp",
+    alt: {
+      ar: "عبوة عسل أزهار القهوة من ESHAN بجوار فنجان قهوة كحلي",
+      en: "ESHAN Coffee Blossom Honey jar beside a navy coffee cup",
+      th: "น้ำผึ้งดอกกาแฟ ESHAN ข้างถ้วยกาแฟเซรามิกสีน้ำเงิน",
+    },
+  },
+  {
+    key: "ceramicBowl", src: "/images/hero-eshan-3.webp",
+    alt: {
+      ar: "عبوة عسل أزهار القهوة من ESHAN مع وعاء خزفي وأزهار القهوة",
+      en: "ESHAN Coffee Blossom Honey jar with a ceramic bowl and coffee blossoms",
+      th: "น้ำผึ้งดอกกาแฟ ESHAN กับชามเซรามิกและดอกกาแฟ",
+    },
+  },
+  {
+    key: "honeyDipper", src: "/images/hero-eshan-4.webp",
+    alt: {
+      ar: "عبوة عسل أزهار القهوة من ESHAN بجوار ملعقة عسل على مائدة الإفطار",
+      en: "ESHAN Coffee Blossom Honey jar beside a honey dipper on a breakfast table",
+      th: "น้ำผึ้งดอกกาแฟ ESHAN ข้างไม้ตักน้ำผึ้งบนโต๊ะอาหารเช้า",
+    },
+  },
+  {
+    key: "coffeeLandscape", src: "/images/hero-coffee-landscape.webp",
+    alt: {
+      ar: "أزهار قهوة بيضاء وثمار قهوة حمراء أمام تلال يلفها الضباب",
+      en: "White coffee blossoms and red coffee cherries overlooking misty hills",
+      th: "ดอกกาแฟสีขาวและผลกาแฟสีแดงหน้าภูเขาในสายหมอก",
+    },
+  },
+  {
+    key: "morningRitual", src: "/images/hero-honey-ritual.webp",
+    alt: {
+      ar: "عسل ينساب من ملعقة خشبية إلى فنجان قهوة",
+      en: "Honey flowing from a wooden dipper into a cup of coffee",
+      th: "น้ำผึ้งไหลจากไม้ตักลงในถ้วยกาแฟ",
+    },
+  },
+];
+
 function slide(value: unknown): CmsSlide {
-  let seed = seedContent().slides.find((entry) => entry.key === (value as CmsSlide)?.key);
+  const saved = value as CmsSlide;
+  let seed = seedContent().slides.find((entry) => entry.key === saved?.key);
+  const previous = previousHeroSlides.find((entry) => entry.key === saved?.key);
+  if (seed && previous) {
+    if (saved.src === previous.src) {
+      const alt = { ...saved.alt };
+      for (const locale of locales) {
+        if (alt[locale] === previous.alt[locale]) alt[locale] = seed.alt[locale];
+      }
+      value = { ...saved, src: seed.src, alt };
+    } else if (saved.src !== seed.src && saved.alt?.en === previous.alt.en && saved.alt?.th === previous.alt.th) {
+      // A custom photograph keeps its original descriptions, including the known Arabic translation.
+      seed = { ...seed, alt: previous.alt };
+    }
+  }
   // This exact bilingual label shipped with the original VETRA story slide.
   // Preserve its saved text while supplying the corresponding Arabic label.
   const label = (value as CmsSlide)?.linkLabel;

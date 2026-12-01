@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "@/components/loading/NavigationLink";
-import { ArrowUpRight, Check, Heart, ShoppingBag } from "lucide-react";
+import { Check, Heart, ShoppingBag } from "lucide-react";
 import Quantity from "@/components/commerce/Quantity";
 import PriceTiers from "@/components/commerce/PriceTiers";
 import ApproximatePrice from "@/components/commerce/ApproximatePrice";
@@ -90,15 +90,15 @@ export default function HoneyPurchase({ locale, preview = false, paymentsEnabled
         ) : null}
         {(remaining === 0 || showAdded) && (
           <Link href={localizedPath(locale, "/cart")}>
-            {t.viewBag} <ArrowUpRight size="1.0625rem" aria-hidden="true" />
+            {t.viewBag}
           </Link>
         )}
       </div>
       <p className={styles.delivery}>{paymentsEnabled && !preview ? publicPaymentCopy[locale].deliveryNote : c.orderNote}</p>
-      <Link className={styles.contact} href={localizedPath(locale, "/contact")}>
-        {t.contact} <ArrowUpRight size="1.125rem" aria-hidden="true" />
-      </Link>
-      <Link className={styles.contact} href={localizedPath(locale, `/contact?subject=wholesale&product=${encodeURIComponent(honey.id)}&quantity=${selectedQuantity}`)}>{workflowCopy[locale].wholesaleLink}<ArrowUpRight size="1.125rem" aria-hidden="true" /></Link>
+      <div className={styles.contactLinks}>
+        <Link className={styles.contact} href={localizedPath(locale, "/contact")}>{t.contact}</Link>
+        <Link className={styles.contact} href={localizedPath(locale, `/contact?subject=wholesale&product=${encodeURIComponent(honey.id)}&quantity=${selectedQuantity}`)}>{workflowCopy[locale].wholesaleLink}</Link>
+      </div>
     </div>
   );
 }

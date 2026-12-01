@@ -153,6 +153,27 @@ export default async function Home({
           {catalogProducts.filter((product) => product.id !== HONEY_ID && product.featured).map((product) => <ProductCard key={product.id} locale={locale} product={product} presentation="collection" />)}
         </div>
       </section>
+      {honey && (
+        <section className={styles.honeyFeature} aria-labelledby="honey-feature-title">
+          <div className={`container ${styles.honeyFeatureGrid}`}>
+            <div className={styles.honeyFeaturePhoto}>
+              <Image
+                src="/images/eshan-apiary.webp"
+                alt={c.honeyFeature.photoAlt}
+                fill
+                sizes="(max-width: 720px) 94vw, (max-width: 2800px) 50vw, 1567px"
+              />
+            </div>
+            <div className={styles.honeyFeatureCopy}>
+              <h2 id="honey-feature-title">{c.honeyFeature.title}</h2>
+              <p>{c.honeyFeature.body}</p>
+              <Link href={href("/coffee-blossom-honey#origin")} className={styles.honeyFeatureLink}>
+                {c.honeyFeature.linkLabel}
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

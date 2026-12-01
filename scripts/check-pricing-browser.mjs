@@ -51,7 +51,7 @@ try {
       assert.equal(bundle.marketBar, false, "Market selector bar is removed");
       assert.deepEqual(bundle.quantities, [1, 2, 4, 6, 12, 24, 48, 96, 192]);
       assert.ok(bundle.four.includes(expectedPrice), `${locale} shows its language's initial price`);
-      assert.equal(bundle.four.includes({ en: "per jar", th: "ต่อขวด", ar: "للعبوة الواحدة" }[locale]), false, "Price options show bundle totals without per-jar prices");
+      assert.equal(bundle.four.includes({ en: "per jar", th: "ต่อกระปุก", ar: "للعبوة الواحدة" }[locale]), false, "Price options show bundle totals without per-jar prices");
       assert.ok(await browser.evaluate(`parseFloat(getComputedStyle(document.querySelector('input[name="quantity-coffee-blossom-honey"][value="4"]').closest('label').querySelector('span')).fontSize) >= 20`), `${locale} ${width}px quantity label uses the larger text size`);
       assert.ok(bundle.overflow <= 1, `${locale} ${width}px overflows by ${bundle.overflow}px`);
       if (width === 390) {

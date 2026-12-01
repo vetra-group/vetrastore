@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "@/components/loading/NavigationLink";
 import { Pause, Play } from "lucide-react";
 import { useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
-import Icon from "./Icon";
 import { initialState, nextAvailable, sliderReducer } from "@/lib/gallery-state";
 import { decodeGalleryImage } from "@/lib/gallery-swipe";
 import { useGallerySwipe } from "./useGallerySwipe";
@@ -52,9 +51,9 @@ export default function HeroSlider({ locale, slides, labels }: HeroSliderProps) 
 
 function Slider({ locale, slides, labels }: HeroSliderProps) {
   const roleLabels = {
-    en: { carousel: "carousel", slide: "slide", pause: "Pause slide rotation", play: "Start slide rotation", reducedMotion: "Automatic slide rotation is disabled by your reduced motion preference" },
-    ar: { carousel: "عرض شرائح", slide: "شريحة", pause: "إيقاف التدوير التلقائي للشرائح", play: "بدء التدوير التلقائي للشرائح", reducedMotion: "تم تعطيل التدوير التلقائي للشرائح وفقًا لتفضيلك لتقليل الحركة" },
-    th: { carousel: "ภาพสไลด์", slide: "สไลด์", pause: "หยุดเปลี่ยนสไลด์อัตโนมัติ", play: "เริ่มเปลี่ยนสไลด์อัตโนมัติ", reducedMotion: "ปิดการเปลี่ยนสไลด์อัตโนมัติตามการตั้งค่าลดการเคลื่อนไหวของคุณ" },
+    en: { carousel: "carousel", slide: "slide", previous: "Previous", next: "Next", pause: "Pause slide rotation", play: "Start slide rotation", reducedMotion: "Automatic slide rotation is disabled by your reduced motion preference" },
+    ar: { carousel: "عرض شرائح", slide: "شريحة", previous: "السابقة", next: "التالية", pause: "إيقاف التدوير التلقائي للشرائح", play: "بدء التدوير التلقائي للشرائح", reducedMotion: "تم تعطيل التدوير التلقائي للشرائح وفقًا لتفضيلك لتقليل الحركة" },
+    th: { carousel: "ภาพสไลด์", slide: "สไลด์", previous: "ก่อนหน้า", next: "ถัดไป", pause: "หยุดเปลี่ยนสไลด์อัตโนมัติ", play: "เริ่มเปลี่ยนสไลด์อัตโนมัติ", reducedMotion: "ปิดการเปลี่ยนสไลด์อัตโนมัติตามการตั้งค่าลดการเคลื่อนไหวของคุณ" },
   }[locale];
   const [state, dispatch] = useReducer(sliderReducer, initialState);
   const [isHovered, setIsHovered] = useState(false);
@@ -265,6 +264,7 @@ function Slider({ locale, slides, labels }: HeroSliderProps) {
           <div
             key={slide.id}
             className={`${styles.slide} ${index === state.active ? styles.active : ""}`}
+            data-image={slide.src}
             role="group"
             aria-roledescription={roleLabels.slide}
             aria-label={formatLabel(labels.status, index + 1, total)}
@@ -306,13 +306,13 @@ function Slider({ locale, slides, labels }: HeroSliderProps) {
         <div className={styles.controls}>
           <div className={styles.navigation} ref={navigationRef}>
             <button
-              className={styles.arrow}
+              className={`${styles.arrow} ${styles.step}`}
               type="button"
               aria-label={labels.previous}
               onClick={() => move(-1)}
               onKeyDown={handleKeyDown}
             >
-              <Icon name="chevronLeft" size={30} />
+              {roleLabels.previous}
             </button>
             <div className={styles.indicators} role="group" aria-label={labels.carousel}>
               {visibleIndicators.map((index) => (
@@ -331,13 +331,13 @@ function Slider({ locale, slides, labels }: HeroSliderProps) {
               ))}
             </div>
             <button
-              className={styles.arrow}
+              className={`${styles.arrow} ${styles.step}`}
               type="button"
               aria-label={labels.next}
               onClick={() => move(1)}
               onKeyDown={handleKeyDown}
             >
-              <Icon name="chevron" size={30} />
+              {roleLabels.next}
             </button>
           </div>
         </div>

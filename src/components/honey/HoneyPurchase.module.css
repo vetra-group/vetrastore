@@ -112,6 +112,13 @@
   line-height: 1.75;
 }
 
+.contactLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+}
+
 .contact {
   min-height: var(--control-size);
   font-size: var(--font-size-1);
