@@ -26,15 +26,17 @@ The December 2026 product page update uses source files from `C:\VETRA\VETRA STO
 
 | Output | Source within the ESHAN folder | Preparation |
 | --- | --- | --- |
-| `eshan-jar-angle.webp` | `Images/Model/No BG/03-three-quarter-right-3200x4000-transparent.png` | Three-quarter hero view, 1144 × 1260. |
-| `eshan-jar-front.webp` | `Images/Model/No BG/01-front-3200x4000-transparent.png` | Front-facing product view, 1600 × 1762. |
+| `eshan-jar-angle.webp` | `Images/Model/No BG/03-three-quarter-right-3200x4000-transparent.png` | Right three-quarter gallery view, 1144 × 1260. |
+| `eshan-jar-front.webp` | `Images/Model/No BG/01-front-3200x4000-transparent.png` | Straight-on product hero and front gallery view, 1600 × 1762. |
 | `eshan-jar-back.webp` | `Images/Model/No BG/06-back-3200x4000-transparent.png` | Rear view with the bilingual label, 1600 × 1762. |
+| `eshan-jar-side-left.webp` | `Images/Model/No BG/04-side-left-3200x4000-transparent.png` | Left side showing the dark honey, 1600 × 1762. |
+| `eshan-jar-angle-left.webp` | `Images/Model/No BG/02-three-quarter-left-3200x4000-transparent.png` | Left three-quarter view with the front label, 1600 × 1762. |
 | `eshan-apiary.webp` | `Images/Production/327986_0.jpg` | Original photograph of beekeepers at the hives. Full frame, 1567 × 1045. |
 | `eshan-honeycomb.webp` | `Images/Production/327987_0.jpg` | Original photograph of a beekeeper inspecting a frame. Full frame, 1045 × 1567. |
 | `eshan-extractor.webp` | `Images/Production/327985_0.jpg` | Original photograph of honeycomb frames in the extractor. Full frame, 1043 × 1570. |
 | `eshan-fig-toast.webp` | `Poster/3/01-fig-toast-dark-honey-no-text.png` | Serving illustration of fig and ricotta toast with dark honey, 1092 × 1440. |
 
-All three jar exports use the supplied 3200 × 4000 transparent packaging models. Each export retains the full silhouette and original orientation, scales proportionally and centers the jar with transparent margins. WebP encoding uses quality 90 and lossless alpha. The original front and back sample photographs listed above remain the references for the physical label and its dated markings.
+The five jar exports use the supplied 3200 × 4000 transparent packaging models. Each export retains the full silhouette and original orientation, scales proportionally and centers the jar with transparent margins. WebP encoding uses quality 90 and lossless alpha. The original front and back sample photographs listed above remain the references for the physical label and its dated markings.
 
 The jar label in `Doc/325986_0.jpg` gives the 100% coffee blossom honey ingredient, northern Thai origin, 380 g net weight and room-temperature storage. The Thai food registration in `Doc/อย. 50-1-02237-6-0095 สบ.7 น้ำผึ้งดอกกาแฟ (ตรา อิซาน)_page-0001.jpg`, issued 17 June 2024, confirms the printed food serial number and identifies the production facility in Saraphi, Chiang Mai. Current Halal certification and current stock dates require separate confirmation.
 

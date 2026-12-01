@@ -5,8 +5,6 @@ import { Expand, LoaderCircle, X, ZoomIn, ZoomOut } from "lucide-react";
 import { useEffect, useMemo, useReducer, useRef, useState, type KeyboardEvent } from "react";
 import { initialState, nextAvailable, sliderReducer } from "@/lib/gallery-state";
 import { decodeGalleryImage } from "@/lib/gallery-swipe";
-import { honeyGalleryPhotos } from "@/lib/product-gallery";
-import type { Locale } from "@/lib/i18n";
 import { Modal } from "@/components/ui/Modal";
 import { useGallerySwipe } from "@/components/useGallerySwipe";
 import styles from "./HoneyGallery.module.css";
@@ -20,9 +18,6 @@ export interface HoneyGalleryLabels {
   previous: string;
   next: string;
   product: string;
-  front: string;
-  back: string;
-  lifestyle: string;
   loading: string;
   unavailable: string;
   retry: string;
@@ -31,25 +26,16 @@ export interface HoneyGalleryLabels {
 type GallerySlide = { key: string; src: string; label: string; alt: string; kind: string };
 interface HoneyGalleryProps {
   labels: HoneyGalleryLabels;
-  locale?: Locale;
   productSrc: string;
   productAlt: string;
-  lifestyleAlt: string;
-  images?: readonly GallerySlide[];
+  images: readonly GallerySlide[];
 }
 
 const imageSizes = "(max-width: 60rem) 90vw, (max-width: 120rem) 45vw, 56rem";
 
-export default function HoneyGallery({ labels, locale = "en", productSrc, productAlt, lifestyleAlt, images }: HoneyGalleryProps) {
+export default function HoneyGallery({ labels, productSrc, productAlt, images }: HoneyGalleryProps) {
   const main = { key: "product", src: productSrc, label: labels.product, alt: productAlt, kind: "product" };
-  const slides = images ?? [main, ...honeyGalleryPhotos.map((photo) => ({
-    key: photo.id,
-    src: photo.src,
-    label: photo.id === "rear-view" ? photo.caption[locale] : labels[photo.id],
-    alt: photo.id === "lifestyle" ? lifestyleAlt : photo.alt[locale],
-    kind: photo.id === "lifestyle" ? "lifestyle" : "label",
-  }))];
-  const visibleSlides = slides.length ? slides : [main];
+  const visibleSlides = images.length ? images : [main];
   // A changed published gallery gets fresh load state; old indexes cannot refer
   // to different assets after a preview or language/content refresh.
   return <Gallery key={JSON.stringify(visibleSlides.map(({ key, src }) => [key, src]))} labels={labels} slides={visibleSlides} />;

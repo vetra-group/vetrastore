@@ -18,6 +18,20 @@ function load(relative) {
 }
 const { initialState, sliderReducer: reduce, nextAvailable } = load('src/lib/gallery-state.ts');
 const { swipeAxis, swipeDirection, decodeGalleryImage } = load('src/lib/gallery-swipe.ts');
+const { defaultHoneyGallery } = load('src/lib/product-gallery.ts');
+const product = { image: '/images/eshan-jar-front.webp', card: { en: { imageAlt: 'Front' }, ar: { imageAlt: 'من الأمام' }, th: { imageAlt: 'ด้านหน้า' } } };
+const jarViews = defaultHoneyGallery(product);
+assert.deepEqual(jarViews.map((view) => path.basename(view.src)), [
+  'eshan-jar-side-left.webp', 'eshan-jar-back.webp', 'eshan-jar-front.webp', 'eshan-jar-angle-left.webp', 'eshan-jar-angle.webp',
+]);
+for (const view of jarViews) {
+  assert.ok(fs.existsSync(path.join(root, 'public', view.src)));
+  for (const locale of ['en', 'ar', 'th']) assert.ok(view.caption[locale] && view.alt[locale]);
+}
+const customFront = defaultHoneyGallery({ ...product, image: '/images/custom-front.webp' }).find((view) => view.id === 'product');
+assert.equal(customFront.src, '/images/custom-front.webp');
+assert.equal(customFront.alt.th, product.card.th.imageAlt);
+console.log('PASS: the five jar views keep their display order, localized descriptions and editable catalog image');
 let state = reduce(initialState, { type: 'loaded', index: 0 });
 state = reduce(state, { type: 'request', index: 1, total: 16, announcement: 'Second' });
 assert.equal(state.active, 0); assert.equal(state.pending, 1); assert.equal(state.announcement, '');

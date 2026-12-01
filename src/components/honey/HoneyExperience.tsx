@@ -6,6 +6,7 @@ import { commerce } from "@/content/commerce";
 import { publicPaymentCopy } from "@/content/payment-checkout";
 import { HONEY_ID, honey as defaultHoney, honeyFoodSerialNumber } from "@/lib/catalog";
 import { getLocalizedPublishedContent } from "@/lib/localized-content";
+import { defaultHoneyGallery } from "@/lib/product-gallery";
 import type { CmsContent } from "@/lib/cms/types";
 import { applyCopy } from "@/lib/cms/defaults";
 import { localizedPath, type Locale } from "@/lib/i18n";
@@ -34,17 +35,16 @@ export default async function HoneyExperience({ locale, overrideContent, preview
   const c = applyCopy(honeyStory[locale], `honey.${locale}`, content.copy);
   const t = applyCopy(commerce[locale], `commerce.${locale}`, content.copy);
   const href = (path: string) => localizedPath(locale, path);
-  const heroImage = honey.image === defaultHoney.image ? "/images/eshan-jar-angle.webp" : honey.image;
   const useDefaultName = honey.name[locale] === defaultHoney.name[locale];
   const titleFirst = content.copy[`honey.${locale}.title.0`] ?? (useDefaultName ? c.title[0] : honey.name[locale]);
   const titleLast = content.copy[`honey.${locale}.title.1`] ?? (useDefaultName ? c.title[1] : "");
   const shopTitle = content.copy[`honey.${locale}.shopTitle`] ?? (useDefaultName && honey.brand === defaultHoney.brand ? c.shopTitle : `${honey.brand} ${honey.name[locale]}`);
-  const gallery = honey.gallery?.map((image) => ({
+  const gallery = (honey.gallery ?? defaultHoneyGallery(honey)).map((image) => ({
     key: image.id,
     src: image.src,
     alt: image.alt[locale],
     label: image.caption?.[locale] || image.alt[locale],
-    kind: image.id === "product" || image.id === "lifestyle" ? image.id : "label",
+    kind: image.id === "product" || image.src.startsWith("/images/eshan-jar-") ? "product" : image.id === "lifestyle" ? "lifestyle" : "label",
   }));
 
   return (
@@ -73,7 +73,7 @@ export default async function HoneyExperience({ locale, overrideContent, preview
             </div>
           </div>
           <div className={styles.heroVisual}>
-            <Image src={heroImage} alt={honey.card[locale].imageAlt} fill loading="eager" fetchPriority="high"
+            <Image src={honey.image} alt={honey.card[locale].imageAlt} fill loading="eager" fetchPriority="high"
               sizes="(max-width: 48rem) 82vw, (max-width: 100rem) 42vw, 42rem" className={styles.heroJar} />
           </div>
         </section>
@@ -95,11 +95,9 @@ export default async function HoneyExperience({ locale, overrideContent, preview
           </div>
           <div className={styles.shopGallery}>
             <HoneyGallery
-              locale={locale}
               labels={c.gallery}
               productSrc={honey.image}
               productAlt={honey.card[locale].imageAlt}
-              lifestyleAlt={c.ritualAlt}
               images={gallery}
             />
             <h3 className={styles.labelTitle}>{c.labelDetails.title}</h3>

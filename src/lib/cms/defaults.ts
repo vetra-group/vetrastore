@@ -30,9 +30,12 @@ const retiredCommerceFields = new Set([
 ]);
 export const editableCopy = Object.fromEntries(Object.entries(defaultCopy).filter(([path]) => {
   const [source, group, field, detail] = path.split(".");
-  if (source === "site") return !["naturalCollection", "shop", "heroSlideAlts", "heroSlideLinks"].includes(field) && !(field === "links" && detail === "coffeeBlossomHoney");
+  if (source === "site") return !["naturalCollection", "shop", "heroSlideAlts", "heroSlideLinks"].includes(field)
+    && !(field === "links" && detail === "coffeeBlossomHoney")
+    && !(field === "heroSlider" && ["previous", "next"].includes(detail));
   if (source === "commerce") return !retiredCommerceFields.has(field);
-  if (source === "honey") return !["pure", "landscapeAlt", "landscapeCaption", "originNote", "faqEyebrow"].includes(field);
+  if (source === "honey") return !["pure", "landscapeAlt", "landscapeCaption", "originNote", "faqEyebrow"].includes(field)
+    && !(field === "gallery" && ["front", "back", "lifestyle"].includes(detail));
   if (source === "store") return detail === "description";
   if (source === "pages" && group === "story") return !["body2", "quote", "quoteSub"].includes(detail);
   return true;

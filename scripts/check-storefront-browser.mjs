@@ -58,6 +58,8 @@ async function openSearch() {
 }
 async function checkCarousel(locale, prefix) {
   const rotation = '[data-carousel-rotation]';
+  const navigation = '[role="region"][aria-roledescription] > [role="group"]';
+  const indicators = `${navigation} > button[aria-pressed]`;
   const currentSlide = 'document.querySelector("[aria-roledescription] [role=group][aria-hidden=false]")?.getAttribute("aria-label")';
   await browser.goto(`${origin}${prefix || '/'}`);
   await browser.wait(`document.querySelectorAll('[aria-roledescription] img').length >= 3 && Array.from(document.querySelectorAll('[aria-roledescription] img')).every(image => image.complete && image.naturalWidth > 0)`, 40000);
@@ -65,6 +67,10 @@ async function checkCarousel(locale, prefix) {
   assert.equal(await browser.evaluate(`${qs(rotation)}.parentElement.querySelector('button:not([disabled]),a[href]') === ${qs(rotation)}`), true, 'The rotation control is first in the carousel tab sequence.');
   const pauseLabel = await browser.evaluate(`${qs(rotation)}.getAttribute('aria-label')`);
   assert.match(pauseLabel, locale === 'ar' ? /[\u0600-\u06ff]/ : locale === 'th' ? /[\u0e00-\u0e7f]/ : /Pause/);
+  const total = Number((await browser.evaluate(currentSlide)).match(/\d+$/)[0]);
+  assert.equal(await browser.evaluate(`${qs(navigation)}.children.length`), total);
+  assert.equal(await browser.evaluate(`Array.from(document.querySelectorAll(${JSON.stringify(indicators)})).filter(button => button.checkVisibility() && button.getAttribute('aria-label')).length`), total, 'The navigation contains one visible, labelled indicator per slide.');
+  assert.equal(await browser.evaluate(`${qs(rotation)}.getBoundingClientRect().bottom <= ${qs(navigation)}.getBoundingClientRect().top`), true, 'Playback is separate from the indicator row.');
 
   // A real pointer click focuses Pause before it clicks. That must stop
   // rotation, rather than accidentally toggle straight back to Play.
@@ -97,15 +103,21 @@ async function checkCarousel(locale, prefix) {
     stoppedSlide = await browser.evaluate(currentSlide);
     await pause(3300);
     assert.equal(await browser.evaluate(currentSlide), stoppedSlide, 'Reduced motion disables automatic rotation after an explicit restart.');
-    await layout(`${locale}: localized carousel rotation controls`);
+    await browser.click(`${indicators}:last-child`);
+    await browser.wait(`${qs(`${indicators}:last-child`)}.getAttribute('aria-pressed') === 'true'`);
+    await key(locale === 'ar' ? 'ArrowLeft' : 'ArrowRight');
+    await browser.wait(`document.activeElement === ${qs(`${indicators}:first-child`)} && document.activeElement.getAttribute('aria-pressed') === 'true'`);
+    await swipeImage(locale, '[role="region"][aria-roledescription] > [aria-busy]');
+    await browser.wait(`${qs(`${indicators}:nth-child(2)`)}.getAttribute('aria-pressed') === 'true'`);
+    await layout(`${locale}: localized carousel indicators and playback`);
   } finally {
     await browser.command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
   }
-  pass(`${locale}: pointer Pause, persistent focus pause, keyboard restart and reduced-motion carousel controls`);
+  pass(`${locale}: indicator-only navigation supports clicks, directional keys and swipes; separate playback supports persistent pause, keyboard restart and reduced motion`);
 }
-async function swipeImage(locale) {
-  await browser.evaluate(`${qs(mainImage)}.scrollIntoView({block:'center',behavior:'instant'})`);
-  const box = await browser.evaluate(`(() => { const r=${qs(mainImage)}.getBoundingClientRect(); return {left:r.left,width:r.width,y:Math.max(180,Math.min(innerHeight-120,r.top+r.width*.45))}; })()`);
+async function swipeImage(locale, selector = mainImage) {
+  await browser.evaluate(`${qs(selector)}.scrollIntoView({block:'center',behavior:'instant'})`);
+  const box = await browser.evaluate(`(() => { const r=${qs(selector)}.getBoundingClientRect(); return {left:r.left,width:r.width,y:Math.max(180,Math.min(innerHeight-120,r.top+r.height/2))}; })()`);
   await browser.command("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 });
   try {
     const from = box.left + box.width * (locale === "ar" ? 0.22 : 0.78), to = box.left + box.width * (locale === "ar" ? 0.78 : 0.22);
@@ -200,20 +212,21 @@ try {
     assert.equal(await browser.evaluate(`document.activeElement === ${qs(searchReturn)}`), true);
     pass(`${locale}: an unmatched query clears old suggestions; Escape returns focus to Search`);
 
-    // Navigate freshly so image 3 has not been prepared at main-image size.
+    // The left three-quarter view is distinct from the hero and the two preloaded neighbours.
+    const delayedIndex = 3;
     await browser.goto(`${origin}${t.prefix}/coffee-blossom-honey`);
     await readyGallery();
     const count = await browser.evaluate(`document.querySelectorAll(${JSON.stringify(thumbs)}).length`);
-    assert.ok(count >= 4, "The isolated default honey gallery should contain at least four images");
+    assert.equal(count, 5, "The isolated default honey gallery should contain the five selected models");
     assert.equal(await browser.evaluate(activeIndex), 0);
     await browser.command("Network.setCacheDisabled", { cacheDisabled: true });
     await browser.command("Network.emulateNetworkConditions", { offline: false, latency: 800, downloadThroughput: 1024 * 1024, uploadThroughput: 1024 * 1024 });
     try {
-      await browser.clickExpression(`document.querySelectorAll(${JSON.stringify(thumbs)})[2]`);
+      await browser.clickExpression(`document.querySelectorAll(${JSON.stringify(thumbs)})[${delayedIndex}]`);
       assert.equal(await browser.evaluate(`${qs(mainImage)}.getAttribute('aria-busy')`), "true");
       assert.equal(await browser.evaluate(activeIndex), 0, "The existing photo stays selected while the requested image loads");
       assert.equal(await browser.evaluate(`${qs(`${mainImage} [aria-hidden="false"] img`)}?.naturalWidth > 0`), true);
-      await browser.wait(`${activeIndex} === 2 && ${qs(mainImage)}.getAttribute('aria-busy') === 'false'`, 40000);
+      await browser.wait(`${activeIndex} === ${delayedIndex} && ${qs(mainImage)}.getAttribute('aria-busy') === 'false'`, 40000);
       assert.equal(await browser.evaluate(`${qs(`${mainImage} [aria-hidden="false"] img`)}?.complete && ${qs(`${mainImage} [aria-hidden="false"] img`)}?.naturalWidth > 0`), true);
     } finally {
       await browser.command("Network.emulateNetworkConditions", { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
@@ -221,9 +234,9 @@ try {
     }
     pass(`${locale}: a delayed gallery image preserves the current photograph until the replacement decodes`);
     await browser.click(`${gallery} > div button[aria-label=${JSON.stringify(t.next)}]`);
-    await browser.wait(`${activeIndex} === 3 && ${qs(mainImage)}.getAttribute('aria-busy') === 'false'`);
+    await browser.wait(`${activeIndex} === ${(delayedIndex + 1) % count} && ${qs(mainImage)}.getAttribute('aria-busy') === 'false'`);
     await swipeImage(locale);
-    await browser.wait(`${activeIndex} === ${4 % count} && ${qs(mainImage)}.getAttribute('aria-busy') === 'false'`);
+    await browser.wait(`${activeIndex} === ${(delayedIndex + 2) % count} && ${qs(mainImage)}.getAttribute('aria-busy') === 'false'`);
     assert.equal(await browser.evaluate("Boolean(document.querySelector('dialog[open]'))"), false, "Swiping does not open the lightbox");
     await browser.evaluate(`${qs(`${thumbs}[aria-pressed="true"]`)}.focus()`);
     const beforeArrow = await browser.evaluate(activeIndex);

@@ -23,8 +23,6 @@ type HeroSliderProps = {
   slides: readonly Slide[];
   labels: {
     carousel: string;
-    previous: string;
-    next: string;
     select: string;
     status: string;
     newTab: string;
@@ -51,16 +49,14 @@ export default function HeroSlider({ locale, slides, labels }: HeroSliderProps) 
 
 function Slider({ locale, slides, labels }: HeroSliderProps) {
   const roleLabels = {
-    en: { carousel: "carousel", slide: "slide", previous: "Previous", next: "Next", pause: "Pause slide rotation", play: "Start slide rotation", reducedMotion: "Automatic slide rotation is disabled by your reduced motion preference" },
-    ar: { carousel: "عرض شرائح", slide: "شريحة", previous: "السابقة", next: "التالية", pause: "إيقاف التدوير التلقائي للشرائح", play: "بدء التدوير التلقائي للشرائح", reducedMotion: "تم تعطيل التدوير التلقائي للشرائح وفقًا لتفضيلك لتقليل الحركة" },
-    th: { carousel: "ภาพสไลด์", slide: "สไลด์", previous: "ก่อนหน้า", next: "ถัดไป", pause: "หยุดเปลี่ยนสไลด์อัตโนมัติ", play: "เริ่มเปลี่ยนสไลด์อัตโนมัติ", reducedMotion: "ปิดการเปลี่ยนสไลด์อัตโนมัติตามการตั้งค่าลดการเคลื่อนไหวของคุณ" },
+    en: { carousel: "carousel", slide: "slide", pause: "Pause slide rotation", play: "Start slide rotation", reducedMotion: "Automatic slide rotation is disabled by your reduced motion preference" },
+    ar: { carousel: "عرض شرائح", slide: "شريحة", pause: "إيقاف التدوير التلقائي للشرائح", play: "بدء التدوير التلقائي للشرائح", reducedMotion: "تم تعطيل التدوير التلقائي للشرائح وفقًا لتفضيلك لتقليل الحركة" },
+    th: { carousel: "ภาพสไลด์", slide: "สไลด์", pause: "หยุดเปลี่ยนสไลด์อัตโนมัติ", play: "เริ่มเปลี่ยนสไลด์อัตโนมัติ", reducedMotion: "ปิดการเปลี่ยนสไลด์อัตโนมัติตามการตั้งค่าลดการเคลื่อนไหวของคุณ" },
   }[locale];
   const [state, dispatch] = useReducer(sliderReducer, initialState);
   const [isHovered, setIsHovered] = useState(false);
   const [rotationPaused, setRotationPaused] = useState(false);
   const reducedMotion = useSyncExternalStore(subscribeReducedMotion, reducedMotionSnapshot, serverMotionSnapshot);
-  const [indicatorLimit, setIndicatorLimit] = useState(slides.length);
-  const navigationRef = useRef<HTMLDivElement | null>(null);
   const indicatorRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const imageRefs = useRef<(HTMLImageElement | null)[]>([]);
   const pointerRotationRequest = useRef<boolean | null>(null);
@@ -80,44 +76,6 @@ function Slider({ locale, slides, labels }: HeroSliderProps) {
         index !== null && index < total && !state.failed.has(index),
     ),
   ), [state.active, next, previous, state.pending, state.outgoing, state.failed, total, currentReady]);
-  const indicatorCount = Math.min(total, indicatorLimit);
-  const visibleIndicators = Array.from(
-    { length: indicatorCount },
-    (_, offset) => indicatorCount === total
-      ? offset
-      : (state.active - Math.floor(indicatorCount / 2) + offset + total) % total,
-  );
-
-  useEffect(() => {
-    const navigation = navigationRef.current;
-    if (!navigation) return;
-
-    const updateLimit = () => {
-      const previousButton = navigation.firstElementChild;
-      const nextButton = navigation.lastElementChild;
-      const indicator = navigation.querySelector<HTMLButtonElement>("[aria-pressed]");
-      if (!previousButton || !nextButton || !indicator) return;
-
-      const first = previousButton.getBoundingClientRect();
-      const last = nextButton.getBoundingClientRect();
-      const available = Math.max(first.left, last.left) - Math.min(first.right, last.right);
-      const buttonWidth = indicator.getBoundingClientRect().width;
-      if (buttonWidth <= 0) return;
-
-      let limit = Math.max(1, Math.min(total, Math.floor(available / buttonWidth)));
-      if (limit < total && limit % 2 === 0) limit -= 1;
-      setIndicatorLimit((current) => current === limit ? current : limit);
-    };
-
-    updateLimit();
-    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(updateLimit);
-    observer?.observe(navigation);
-    window.addEventListener("resize", updateLimit);
-    return () => {
-      observer?.disconnect();
-      window.removeEventListener("resize", updateLimit);
-    };
-  }, [total]);
 
   useEffect(() => {
     for (const index of preparedImages) {
@@ -171,6 +129,23 @@ function Slider({ locale, slides, labels }: HeroSliderProps) {
   }, [state.outgoing, state.transitionId]);
 
   useEffect(() => {
+    const dot = indicatorRefs.current[state.active];
+    const rail = dot?.parentElement;
+    if (!dot || !rail) return;
+    const revealActive = () => {
+      if (rail.scrollWidth <= rail.clientWidth) return;
+      const item = dot.getBoundingClientRect();
+      const visible = rail.getBoundingClientRect();
+      if (item.left < visible.left) rail.scrollBy({ left: item.left - visible.left, behavior: "instant" });
+      else if (item.right > visible.right) rail.scrollBy({ left: item.right - visible.right, behavior: "instant" });
+    };
+    revealActive();
+    const observer = new ResizeObserver(revealActive);
+    observer.observe(rail);
+    return () => observer.disconnect();
+  }, [state.active]);
+
+  useEffect(() => {
     if (!focusIndicatorAfterNavigation.current || state.pending !== null) return;
     indicatorRefs.current[state.active]?.focus({ preventScroll: true });
     focusIndicatorAfterNavigation.current = false;
@@ -192,12 +167,12 @@ function Slider({ locale, slides, labels }: HeroSliderProps) {
 
   const swipe = useGallerySwipe(move, total > 1);
 
-  function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>, fromIndicator = false) {
+  function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     let target: number | null = null;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       target = nextAvailable(
-        state.active,
+        state.pending ?? state.active,
         (event.key === "ArrowRight" ? 1 : -1) * (getComputedStyle(event.currentTarget).direction === "rtl" ? -1 : 1),
         total,
         state.failed,
@@ -207,9 +182,9 @@ function Slider({ locale, slides, labels }: HeroSliderProps) {
       if (event.key === "End") indexes.reverse();
       target = indexes.find((index) => !state.failed.has(index)) ?? null;
     }
-    if (target === null || target === state.active) return;
+    if (target === null || target === (state.pending ?? state.active)) return;
     event.preventDefault();
-    if (fromIndicator) focusIndicatorAfterNavigation.current = true;
+    focusIndicatorAfterNavigation.current = true;
     select(target);
   }
 
@@ -239,7 +214,7 @@ function Slider({ locale, slides, labels }: HeroSliderProps) {
     >
       {total > 1 && (
         <button
-          className={`${styles.arrow} ${styles.rotation}`}
+          className={styles.rotation}
           type="button"
           data-carousel-rotation
           data-rotation={rotationStopped ? "paused" : "playing"}
@@ -303,43 +278,21 @@ function Slider({ locale, slides, labels }: HeroSliderProps) {
       </div>
 
       {total > 1 && (
-        <div className={styles.controls}>
-          <div className={styles.navigation} ref={navigationRef}>
+        <div className={styles.navigation} role="group" aria-label={labels.carousel}>
+          {slides.map((slide, index) => (
             <button
-              className={`${styles.arrow} ${styles.step}`}
+              key={slide.id}
+              ref={(element) => { indicatorRefs.current[index] = element; }}
+              className={`${styles.indicator} ${index === state.active ? styles.indicatorActive : ""}`}
               type="button"
-              aria-label={labels.previous}
-              onClick={() => move(-1)}
+              aria-label={formatLabel(labels.select, index + 1, total)}
+              aria-pressed={index === state.active}
+              tabIndex={index === state.active ? 0 : -1}
+              disabled={state.failed.has(index)}
+              onClick={() => select(index)}
               onKeyDown={handleKeyDown}
-            >
-              {roleLabels.previous}
-            </button>
-            <div className={styles.indicators} role="group" aria-label={labels.carousel}>
-              {visibleIndicators.map((index) => (
-                <button
-                  key={slides[index].id}
-                  ref={(element) => { indicatorRefs.current[index] = element; }}
-                  className={`${styles.indicator} ${index === state.active ? styles.indicatorActive : ""}`}
-                  type="button"
-                  aria-label={formatLabel(labels.select, index + 1, total)}
-                  aria-pressed={index === state.active}
-                  tabIndex={index === state.active ? 0 : -1}
-                  disabled={state.failed.has(index)}
-                  onClick={() => select(index)}
-                  onKeyDown={(event) => handleKeyDown(event, true)}
-                />
-              ))}
-            </div>
-            <button
-              className={`${styles.arrow} ${styles.step}`}
-              type="button"
-              aria-label={labels.next}
-              onClick={() => move(1)}
-              onKeyDown={handleKeyDown}
-            >
-              {roleLabels.next}
-            </button>
-          </div>
+            />
+          ))}
         </div>
       )}
       <span className="srOnly" role="status" aria-live="polite" aria-atomic="true">
